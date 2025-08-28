@@ -1,0 +1,22 @@
+logging:
+  level:
+    org.springframework: debug
+
+spring:
+  application.name: mtls-basic
+  ssl:
+    bundle:
+      pem:
+        web-server:
+          keystore:
+            certificate: "classpath:web-server.crt"
+            private-key: "classpath:web-server.key"
+          truststore:
+            certificate: "classpath:web-server.crt"
+
+server:
+  ssl:
+    bundle: "web-server"
+    client-auth: want
+
+
